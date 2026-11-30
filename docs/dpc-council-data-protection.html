@@ -73,9 +73,18 @@
     }
     @page { size: A4 portrait; margin: 0; }
     @media print {
-      body { background: white; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-      .sheet { width: 210mm; margin: 0; box-shadow: none; break-after: page; }
+      body { background: white; font-size: 11pt; line-height: 1.4; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .sheet { width: 210mm; margin: 0; padding: 11mm 14mm 10mm; box-shadow: none; break-after: page; }
       .sheet:last-child { break-after: auto; }
+      h2 { font-size: 27pt; }
+      h3 { margin-bottom: 1.5mm; font-size: 13.5pt; }
+      .masthead, .content { margin-bottom: 5mm; }
+      .intro { max-width: none; }
+      .block { margin-top: 5mm; }
+      .flow, .callout { margin-top: 4mm; }
+      .callout { padding: 3mm 4mm; }
+      .grid > * { padding-top: 2mm; }
+      .rows li { padding: 2mm 0; }
       h2, h3, .flow-label { break-after: avoid; }
       .cover, .flow, .callout, .grid > *, .rows li { break-inside: avoid; }
     }
@@ -106,8 +115,8 @@
         <span class="flow-label">During and after polling</span>
         <div class="flow-row">
           <div class="flow-item"><strong>Station tablet</strong>Uploads polling records and the signed close-of-poll declaration.</div>
-          <div class="flow-item"><strong>DPC dashboard</strong>Shows records as they arrive and makes completed station returns available.</div>
-          <div class="flow-item"><strong>Council</strong>Authorised administrators securely download the returns.</div>
+          <div class="flow-item"><strong>DPC dashboard</strong>Shows polling records as they arrive and makes completed station returns available.</div>
+          <div class="flow-item"><strong>Council</strong>Authorised administrators securely download the station returns.</div>
         </div>
       </figure>
       <aside class="callout">
@@ -127,17 +136,17 @@
     <header class="masthead"><strong>Digital Poll Clerk</strong><span class="eyebrow">For elections teams</span></header>
     <div class="content">
       <h2 id="polling">Running the poll and collecting returns</h2>
-      <p class="intro">Once the station is set up, staff can continue issuing ballots through a connection outage. The tablet uploads saved records when the connection returns.</p>
+      <p class="intro">To give tablets the best chance of getting a mobile signal, they use multi-network SIM cards that can currently connect to O2, EE, Three, Vodafone, Airtel and Manx Telecom where coverage is available. Once the station is set up, POs can continue issuing ballots throughout a connection outage. The tablet uploads saved records when the internet connection returns.</p>
 
       <div class="block">
         <h3>If a tablet is lost or stops working</h3>
         <ol class="rows" role="list">
-          <li><div><strong>Contact your elections duty lead.</strong> The Presiding Officer reports the issue and secures the ballot stock and station paperwork. A T2K Group engineer is on call on election day by phone or live chat.</div></li>
-          <li><div><strong>Check what has arrived before moving to a spare.</strong> Your council reconciles the records DPC has received against the available paperwork and physical stock. DPC can transfer station access to an approved spare once reconciliation is complete.</div></li>
-          <li><div><strong>Use your council’s paper contingency if needed.</strong> Your council decides when to switch, supplies the backup register and forms, and reconciles paper and digital records.</div></li>
+          <li><div><strong>Contact your elections duty lead.</strong> The Presiding Officer reports the issue to the council. If the device has been lost or stolen, a T2K Group engineer is on call and contactable by phone or live chat to remotely wipe the device.</div></li>
+          <li><div><strong>Verify issued ballots have synced.</strong> Before issuing a new device, check that all records have synced to the cloud. This is required for a seamless transfer.</div></li>
+          <li><div><strong>Use your council’s paper contingency if needed.</strong> In the unlikely event that device recovery or transfer is not possible, move to a paper contingency and contact the on-call T2K Group engineer for the best next step.</div></li>
         </ol>
         <aside class="callout">
-          <p><strong>Records saved only on a missing or unusable tablet cannot be recovered remotely.</strong> A spare can retrieve records that have already reached DPC. As with paper records, if the only copy goes missing, it cannot be recovered. If a missing tablet is later wiped, any unsynced records on it are lost.</p>
+          <p><strong>A note on recovery: </strong>Records automatically sync if the tablet has an internet connection. If a replacement tablet needs to be issued, all records must be synced from the original tablet for a seamless transfer. A T2K Group engineer may need to retrieve records that have not synced before transfer. If a tablet is lost or stolen, it may not be possible to retrieve unsynced records.</p>
         </aside>
       </div>
 
@@ -148,10 +157,9 @@
         </div>
         <div>
           <h3>Export and confirm</h3>
-          <p>Once the signed close is accepted, council administrators securely export the records in the dashboard. Export options include CSV, Excel and PDF. The council confirms it has its copies and T2K Group confirms the completed export in writing before deletion.</p>
+          <p>Once the signed close of poll is accepted by DPC, council administrators securely export the records in the dashboard. Export options include CSV, Excel and PDF. Once the council confirms in writing it has its copies, T2K Group performs secure deletion of all data on the platform. See our draft data processing agreement for more detail.</p>
         </div>
       </div>
-      <p class="block"><strong>Before polling day</strong> · For setup and support arrangements, contact <a href="mailto:dpc-helpdesk@t2k.group">dpc-helpdesk@t2k.group</a>.</p>
     </div>
     <footer><span>T2K Group Limited · Elections team overview</span><span>2 / 5</span></footer>
   </section>
@@ -160,7 +168,7 @@
     <header class="masthead"><strong>Digital Poll Clerk</strong><span class="eyebrow">For IT and legal teams</span></header>
     <div class="content">
       <h2 id="storage">Data, access and offline protection</h2>
-      <p class="intro">T2K Group Limited runs the live DPC service on a server it rents from Fasthosts in Manchester, UK. T2K Group administers the server and keeps backups in the UK. Fasthosts has no routine access to election data. The dashboard uses role-based access and approved tablets receive encrypted station packages.</p>
+      <p class="intro">Each council has its own DPC instance on a dedicated server that T2K Group Limited rents from Fasthosts in Manchester, UK. This setup isolates each council’s election data, reduces the shared attack surface and limits the data that could be exposed if a server is compromised. T2K Group administers the servers and keeps backups in the UK. Fasthosts has no routine access to election data. The dashboard uses role-based access and approved tablets receive encrypted station packages.</p>
 
       <div class="block">
         <h3>Council systems</h3>
@@ -170,19 +178,20 @@
       <div class="block">
         <h3>DPC hosted service</h3>
         <p>The service holds imported registers, station and contest settings, register data, encrypted station packages, polling records and signed returns. Ballot issue records link elector references to paper serials. Station close records include the Presiding Officer’s name and drawn signature. DPC receives device status and, where enabled, the tablet’s last reported location.</p>
-        <p>Council viewers can read register data for their organisation. Editors and administrators can manage it within their permissions. Organisation administrators and DPC superadmins can access identifying voter ID reports and signed returns. It is possible for authorised T2K Group admins to have cross-organisation access to data however this is in emergencies only and all access is logged.</p>
+        <p>Council viewers can read register data for their organisation. Editors and administrators can manage it within their permissions. Organisation administrators can access identifying voter ID reports and signed returns. Authorised T2K Group admins can access data across organisations in emergencies only. All such access is logged and reported to the council within 7 days.</p>
       </div>
 
       <div class="block">
         <h3>Approved Android tablets</h3>
         <p>For security, the app runs exclusively on devices administered by T2K Group Limited. Bring your own device (BYOD) is unsupported.</p>
+        <p>Approved tablets are enrolled in Samsung Knox so authorised T2K Group administrators can manage them remotely and locate or wipe lost or stolen devices.</p>
         <p>Tablets cache encrypted packages for their council. The Presiding Officer uses the station QR code and corresponding five-word password to unlock its register, contests and ballot paper ranges. Authorised station staff use the activated tablet.</p>
         <p>Android Keystore protects the activated station data, which is stored in private app storage excluded from device backups. An encrypted local journal stores polling records pending upload. Signed device requests identify the approved tablet, and the service recognises retried events to avoid duplicate records.</p>
       </div>
 
       <aside class="callout">
         <h3>Voter ID records</h3>
-        <p>The journal and hosted service retain the accepted document type and relevant outcomes, including turn-aways, refusal reasons and private checks. DPC receives no images or document numbers.</p>
+        <p>The journal and hosted service retain the accepted document type and relevant outcomes, including turn-aways, refusal reasons and private checks. DPC collects no images or document numbers.</p>
       </aside>
     </div>
     <footer><span>T2K Group Limited · Technical overview</span><span>3 / 5</span></footer>
@@ -196,14 +205,13 @@
 
       <div class="block">
         <h3>What a replacement can recover</h3>
-        <p>A station transfer requires confirmation that the original tablet is out of service and that all issued papers and corresponding numbers list records have been reconciled. The approved replacement connects to DPC and retrieves accepted station issue records before it can issue ballots offline.</p>
-        <p>Issues saved only on the original tablet cannot be transferred. If that tablet becomes usable again, it can retry pending uploads while its encrypted journal remains intact and it still has station access.</p>
+        <p>A station transfer to a replacement tablet requires confirmation that the original tablet is out of service and that all issued papers and corresponding numbers list records have been reconciled. The approved replacement connects to DPC and retrieves accepted station issue records before it can issue ballots offline. The original tablet will have its authorisation removed and no longer be allowed to issue ballots. If the device is offline, this will occur upon reconnection.</p>
       </div>
 
       <div class="block grid">
         <div>
-          <h3>Revoke station access</h3>
-          <p>Authorised council staff can revoke access in the dashboard. The server blocks station access immediately. An offline tablet acts on the change when it reconnects. Station revocation preserves the encrypted journal on the tablet.</p>
+          <h3>Revoke a tablet’s station access</h3>
+          <p>Authorised council staff can revoke access in the dashboard. The server blocks station access immediately. An offline tablet acts on the change when it reconnects. Station revocation preserves the encrypted journal on the tablet but deletes the current unencrypted station data.</p>
         </div>
         <div>
           <h3>Disable and wipe a device</h3>
@@ -214,7 +222,7 @@
       <div class="block">
         <h3>How DPC verifies receipt</h3>
         <ul class="facts">
-          <li><strong>During the poll.</strong> Dashboard totals use accepted ballot issues. Device details show the last heartbeat and the reported pending issue count. A stale heartbeat or unknown count leaves the current tablet status unverified.</li>
+          <li><strong>During the poll.</strong> Dashboard totals use accepted ballot issues received from the tablets. The dashboard shows the last heartbeat and the reported pending issue count. A stale heartbeat or unknown count leaves the current tablet status unverified.</li>
           <li><strong>At close.</strong> The server validates the submitted journal against its accepted records and verifies the ballot paper accounts before making the signed returns available. <strong>Data exports</strong> shows last data received for outstanding stations and the accounts received.</li>
           <li><strong>On the tablet.</strong> <strong>Data is pending</strong> appears while upload is incomplete. The tablet confirms once the signed close and all local station records have been acknowledged.</li>
         </ul>
@@ -234,13 +242,13 @@
         <ol class="rows" role="list">
           <li><div><strong>Export.</strong> After signed close, council administrators securely download the marked register and corresponding numbers list as PDF or CSV, the signed ballot paper account as PDF, and voter ID notes, refusals and totals as CSV.</div></li>
           <li><div><strong>Confirm.</strong> The council confirms it has all copies and applies its own retention schedule. T2K Group confirms in writing that the export is complete before secure deletion begins.</div></li>
-          <li><div><strong>Delete.</strong> T2K Group wipes the encrypted DPC app data remotely and deletes live election data from the hosted service. An offline tablet receives the wipe on reconnection. Audit logs and backups are kept for 90 days after live deletion unless earlier deletion is requested, subject to legally required retention.</div></li>
+          <li><div><strong>Delete.</strong> T2K Group wipes all DPC app data remotely from the tablets and deletes all election data from the DPC service. An offline tablet receives the wipe on reconnection. Audit logs and backups are kept for 90 days after live deletion unless earlier deletion is requested, subject to legally required retention. Deletion is confirmed in writing within 7 days.</div></li>
         </ol>
       </div>
 
       <div class="block">
         <h3>Incident escalation</h3>
-        <p>T2K Group informs the council’s designated contact without undue delay once aware of a personal data breach. The council assesses whether to notify the ICO or affected people. Agree escalation contacts and wipe authority before polling day.</p>
+        <p>Once aware of a personal data breach, T2K Group informs the council’s designated contact without undue delay. The council assesses whether to notify the ICO or affected people.</p>
       </div>
       <p class="block">Fasthosts publishes details of its physical access controls and ISO 27001-certified data centres. <a href="https://www.fasthosts.co.uk/about/data-centres">Fasthosts data centre security</a></p>
       <p class="links"><a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/accountability-and-governance/contracts-and-liabilities-between-controllers-and-processors-multi/what-needs-to-be-included-in-the-contract/">ICO guidance on processor contracts</a> · <a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/accountability-and-governance/contracts-and-liabilities-between-controllers-and-processors-multi/responsibilities-and-liabilities-for-controllers-using-a-processor/">ICO guidance on assessing a processor</a></p>
